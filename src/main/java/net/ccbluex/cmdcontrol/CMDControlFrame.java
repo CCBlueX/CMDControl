@@ -87,11 +87,12 @@ public class CMDControlFrame extends JFrame {
 		}catch (IOException e2) {
 			e2.printStackTrace();
 		}
+		setResizable(false);
 		setForeground(Color.GRAY);
 		setAlwaysOnTop(true);
-		setTitle("CMDControl 1.2");
+		setTitle("CMDControl 1.1");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setBounds(100, 100, 959, 253);
+		setBounds(100, 100, 939, 239);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
@@ -279,13 +280,24 @@ public class CMDControlFrame extends JFrame {
 					String messages = "";
 					Reader is = new InputStreamReader(getClass().getResourceAsStream("/eng.lang"));
 			    	BufferedReader in = new BufferedReader(is);
-			    	try {
+					try {
 						for(String s; (s = in.readLine()) != null;){
 							messages = messages + "\n" + s;
 						}
-						is.close();
+					} catch (IOException e1) {
+						// TODO Auto-generated catch block
+						e1.printStackTrace();
+					}
+					try {
 						in.close();
-					}catch(IOException e1){
+					} catch (IOException e2) {
+						// TODO Auto-generated catch block
+						e2.printStackTrace();
+					}
+			    	try {
+						is.close();
+					} catch (IOException e1) {
+						// TODO Auto-generated catch block
 						e1.printStackTrace();
 					}
 			    	String[] mess = messages.split("\n");
@@ -301,9 +313,20 @@ public class CMDControlFrame extends JFrame {
 						for(String s; (s = in.readLine()) != null;){
 							messages = messages + "\n" + s;
 						}
-						is.close();
+					} catch (IOException e1) {
+						// TODO Auto-generated catch block
+						e1.printStackTrace();
+					}
+					try {
 						in.close();
-					}catch(IOException e1){
+					} catch (IOException e2) {
+						// TODO Auto-generated catch block
+						e2.printStackTrace();
+					}
+			    	try {
+						is.close();
+					} catch (IOException e1) {
+						// TODO Auto-generated catch block
 						e1.printStackTrace();
 					}
 			    	String[] mess = messages.split("\n");
@@ -319,5 +342,6 @@ public class CMDControlFrame extends JFrame {
 				Wiederholungen_anzeige.setText(repeats + ": 0/0 ");
 			}
 		});
+		setVisible(true);
 	}
 }
