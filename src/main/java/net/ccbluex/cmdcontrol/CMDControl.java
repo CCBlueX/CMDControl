@@ -14,8 +14,7 @@ public class CMDControl {
 	 */
 	public static void main(String[] args) {
 		try{
-			CMDControlFrame frame = new CMDControlFrame();
-			frame.setVisible(true);
+			new CMDControlFrame();
 		}catch (Exception e) {
 			e.printStackTrace();
 		}
