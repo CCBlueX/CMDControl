@@ -28,6 +28,9 @@ import javax.swing.JList;
 import javax.swing.AbstractListModel;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import javax.swing.SpringLayout;
+import javax.swing.JEditorPane;
+import javax.swing.JProgressBar;
 
 public class CMDControlFrame extends JFrame {
 
@@ -40,9 +43,7 @@ public class CMDControlFrame extends JFrame {
 	private JTextField Wiederholungs_pause;
 	private JTextField Wiederholungen;
 	private JCheckBox checkbox_Wiederholung;
-	private JTextPane Wiederholungen_anzeige;
-	@SuppressWarnings("unused")
-	private int language;
+	private JProgressBar pbs;
 	String command = "programm start string load";
 	String repeat = "programm start string load";
 	String repeatpause = "programm start string load";
@@ -87,12 +88,11 @@ public class CMDControlFrame extends JFrame {
 		}catch (IOException e2) {
 			e2.printStackTrace();
 		}
-		setResizable(false);
 		setForeground(Color.GRAY);
 		setAlwaysOnTop(true);
-		setTitle("CMDControl 1.1");
+		setTitle("CMDControl 1.2");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setBounds(100, 100, 939, 239);
+		setBounds(100, 100, 970, 250);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
@@ -107,15 +107,17 @@ public class CMDControlFrame extends JFrame {
 						bt.setEnabled(false);
 						setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
 						bt.setText("Stop");
-						Wiederholungen_anzeige.setText(repeats + ": 0/1");
+						pbs.setValue(0);
+						pbs.setMaximum(1);
 						try{
 							Runtime.getRuntime().exec("cmd /c " + Befehl.getText());
-							Wiederholungen_anzeige.setText(repeats + ": 1/1");
+							pbs.setValue(1);
 						}catch (IOException e1){
 							e1.printStackTrace();
 						}
 						bt.setText("Start");
-						Wiederholungen_anzeige.setText(repeats + ": 0/0");
+						pbs.setValue(0);
+						pbs.setM
 						setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
 						bt.setEnabled(true);
 					}else{
@@ -201,78 +203,58 @@ public class CMDControlFrame extends JFrame {
           });
 		Wiederholungen.setColumns(10);
 		
-		Wiederholungen_anzeige = new JTextPane();
-		Wiederholungen_anzeige.setText(repeats + ": 0/0 ");
-		Wiederholungen_anzeige.setEditable(false);
-		
 		JTextPane txtpnCmdcontrolByIzuna = new JTextPane();
 		txtpnCmdcontrolByIzuna.setText("CMDControl By CCBlueX\r\nCCBlueX Website: https://ccbluex.net/");
 		txtpnCmdcontrolByIzuna.setEditable(false);
 		
 		JSeparator separator = new JSeparator();
-		GroupLayout gl_contentPane = new GroupLayout(contentPane);
-		gl_contentPane.setHorizontalGroup(
-			gl_contentPane.createParallelGroup(Alignment.LEADING)
-				.addGroup(gl_contentPane.createSequentialGroup()
-					.addContainerGap()
-					.addGroup(gl_contentPane.createParallelGroup(Alignment.LEADING)
-						.addGroup(gl_contentPane.createSequentialGroup()
-							.addGroup(gl_contentPane.createParallelGroup(Alignment.LEADING)
-								.addComponent(TXTWiederholungspause, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
-								.addComponent(TXTWiederholungen, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
-							.addGap(18)
-							.addGroup(gl_contentPane.createParallelGroup(Alignment.LEADING)
-								.addComponent(Wiederholungen, GroupLayout.DEFAULT_SIZE, 750, Short.MAX_VALUE)
-								.addComponent(Wiederholungs_pause, GroupLayout.DEFAULT_SIZE, 733, Short.MAX_VALUE)))
-						.addComponent(checkbox_Wiederholung)
-						.addComponent(Wiederholungen_anzeige, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
-						.addGroup(gl_contentPane.createParallelGroup(Alignment.TRAILING, false)
-							.addGroup(Alignment.LEADING, gl_contentPane.createSequentialGroup()
-								.addComponent(txtpnCmdcontrolByIzuna, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
-								.addGap(112)
-								.addComponent(separator, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
-								.addPreferredGap(ComponentPlacement.RELATED, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-								.addComponent(btnStart))
-							.addGroup(Alignment.LEADING, gl_contentPane.createSequentialGroup()
-								.addComponent(TXTBefehl, GroupLayout.PREFERRED_SIZE, 92, GroupLayout.PREFERRED_SIZE)
-								.addPreferredGap(ComponentPlacement.UNRELATED)
-								.addComponent(Befehl, GroupLayout.PREFERRED_SIZE, 673, GroupLayout.PREFERRED_SIZE)
-								.addGap(18)
-								.addComponent(list, GroupLayout.PREFERRED_SIZE, 115, GroupLayout.PREFERRED_SIZE))))
-					.addGap(96))
-		);
-		gl_contentPane.setVerticalGroup(
-			gl_contentPane.createParallelGroup(Alignment.LEADING)
-				.addGroup(gl_contentPane.createSequentialGroup()
-					.addGroup(gl_contentPane.createParallelGroup(Alignment.LEADING)
-						.addGroup(gl_contentPane.createSequentialGroup()
-							.addContainerGap()
-							.addGroup(gl_contentPane.createParallelGroup(Alignment.LEADING)
-								.addComponent(TXTBefehl, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
-								.addComponent(Befehl, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)))
-						.addComponent(list))
-					.addPreferredGap(ComponentPlacement.UNRELATED)
-					.addGroup(gl_contentPane.createParallelGroup(Alignment.TRAILING)
-						.addGroup(gl_contentPane.createSequentialGroup()
-							.addComponent(checkbox_Wiederholung)
-							.addPreferredGap(ComponentPlacement.RELATED, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-							.addComponent(TXTWiederholungspause, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
-						.addComponent(Wiederholungs_pause, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
-					.addPreferredGap(ComponentPlacement.RELATED)
-					.addGroup(gl_contentPane.createParallelGroup(Alignment.LEADING)
-						.addComponent(TXTWiederholungen, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
-						.addComponent(Wiederholungen, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
-					.addPreferredGap(ComponentPlacement.RELATED)
-					.addComponent(Wiederholungen_anzeige, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
-					.addGap(18)
-					.addGroup(gl_contentPane.createParallelGroup(Alignment.LEADING)
-						.addGroup(gl_contentPane.createParallelGroup(Alignment.LEADING)
-							.addComponent(txtpnCmdcontrolByIzuna, Alignment.TRAILING, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
-							.addComponent(separator, GroupLayout.PREFERRED_SIZE, 19, GroupLayout.PREFERRED_SIZE))
-						.addComponent(btnStart))
-					.addContainerGap())
-		);
-		contentPane.setLayout(gl_contentPane);
+		SpringLayout sl_contentPane = new SpringLayout();
+		sl_contentPane.putConstraint(SpringLayout.SOUTH, TXTBefehl, -150, SpringLayout.SOUTH, contentPane);
+		sl_contentPane.putConstraint(SpringLayout.NORTH, checkbox_Wiederholung, 6, SpringLayout.SOUTH, TXTBefehl);
+		sl_contentPane.putConstraint(SpringLayout.WEST, checkbox_Wiederholung, 0, SpringLayout.WEST, TXTWiederholungspause);
+		sl_contentPane.putConstraint(SpringLayout.EAST, btnStart, 0, SpringLayout.EAST, contentPane);
+		sl_contentPane.putConstraint(SpringLayout.WEST, txtpnCmdcontrolByIzuna, 0, SpringLayout.WEST, contentPane);
+		sl_contentPane.putConstraint(SpringLayout.SOUTH, txtpnCmdcontrolByIzuna, 0, SpringLayout.SOUTH, contentPane);
+		sl_contentPane.putConstraint(SpringLayout.WEST, TXTBefehl, 0, SpringLayout.WEST, TXTWiederholungspause);
+		sl_contentPane.putConstraint(SpringLayout.EAST, TXTBefehl, 107, SpringLayout.WEST, contentPane);
+		sl_contentPane.putConstraint(SpringLayout.NORTH, list, 5, SpringLayout.NORTH, contentPane);
+		sl_contentPane.putConstraint(SpringLayout.WEST, list, 808, SpringLayout.WEST, contentPane);
+		sl_contentPane.putConstraint(SpringLayout.EAST, list, 923, SpringLayout.WEST, contentPane);
+		sl_contentPane.putConstraint(SpringLayout.NORTH, Befehl, 16, SpringLayout.NORTH, contentPane);
+		sl_contentPane.putConstraint(SpringLayout.WEST, Befehl, 117, SpringLayout.WEST, contentPane);
+		sl_contentPane.putConstraint(SpringLayout.EAST, Befehl, 790, SpringLayout.WEST, contentPane);
+		sl_contentPane.putConstraint(SpringLayout.NORTH, separator, 172, SpringLayout.NORTH, contentPane);
+		sl_contentPane.putConstraint(SpringLayout.WEST, separator, 336, SpringLayout.WEST, contentPane);
+		sl_contentPane.putConstraint(SpringLayout.SOUTH, separator, 191, SpringLayout.NORTH, contentPane);
+		sl_contentPane.putConstraint(SpringLayout.NORTH, Wiederholungs_pause, 82, SpringLayout.NORTH, contentPane);
+		sl_contentPane.putConstraint(SpringLayout.WEST, Wiederholungs_pause, 173, SpringLayout.WEST, contentPane);
+		sl_contentPane.putConstraint(SpringLayout.EAST, Wiederholungs_pause, 923, SpringLayout.WEST, contentPane);
+		sl_contentPane.putConstraint(SpringLayout.NORTH, Wiederholungen, 108, SpringLayout.NORTH, contentPane);
+		sl_contentPane.putConstraint(SpringLayout.WEST, Wiederholungen, 173, SpringLayout.WEST, contentPane);
+		sl_contentPane.putConstraint(SpringLayout.EAST, Wiederholungen, 923, SpringLayout.WEST, contentPane);
+		sl_contentPane.putConstraint(SpringLayout.NORTH, TXTWiederholungen, 108, SpringLayout.NORTH, contentPane);
+		sl_contentPane.putConstraint(SpringLayout.WEST, TXTWiederholungen, 15, SpringLayout.WEST, contentPane);
+		sl_contentPane.putConstraint(SpringLayout.NORTH, TXTWiederholungspause, 82, SpringLayout.NORTH, contentPane);
+		sl_contentPane.putConstraint(SpringLayout.WEST, TXTWiederholungspause, 15, SpringLayout.WEST, contentPane);
+		contentPane.setLayout(sl_contentPane);
+		contentPane.add(TXTWiederholungspause);
+		contentPane.add(TXTWiederholungen);
+		contentPane.add(Wiederholungen);
+		contentPane.add(Wiederholungs_pause);
+		contentPane.add(checkbox_Wiederholung);
+		contentPane.add(txtpnCmdcontrolByIzuna);
+		contentPane.add(separator);
+		contentPane.add(btnStart);
+		contentPane.add(TXTBefehl);
+		contentPane.add(Befehl);
+		contentPane.add(list);
+		
+		pbs = new JProgressBar();
+		sl_contentPane.putConstraint(SpringLayout.EAST, pbs, 0, SpringLayout.EAST, contentPane);
+		sl_contentPane.putConstraint(SpringLayout.SOUTH, btnStart, -6, SpringLayout.NORTH, pbs);
+		sl_contentPane.putConstraint(SpringLayout.SOUTH, pbs, -10, SpringLayout.SOUTH, contentPane);
+		contentPane.add(pbs);
+		
 		list.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent e) {
