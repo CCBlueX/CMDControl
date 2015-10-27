@@ -14,7 +14,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import javax.swing.JButton;
 import javax.swing.JTextPane;
-import javax.swing.JEditorPane;
 
 public class CMDControl_BATCHMAKER extends JFrame {
 
@@ -64,17 +63,11 @@ public class CMDControl_BATCHMAKER extends JFrame {
 		contentPane.setLayout(null);
 		
 		JButton btnSaveBatch = new JButton("Save Batch");
-		btnSaveBatch.setBounds(580, 297, 97, 23);
+		btnSaveBatch.setBounds(580, 226, 107, 94);
 		contentPane.add(btnSaveBatch);
 		
 		JTextPane textPane = new JTextPane();
 		textPane.setBounds(10, 226, 560, 94);
 		contentPane.add(textPane);
-		
-		JEditorPane dtrpnNotFinish = new JEditorPane();
-		dtrpnNotFinish.setEditable(false);
-		dtrpnNotFinish.setText("NOT FINISH!");
-		dtrpnNotFinish.setBounds(227, 74, 106, 20);
-		contentPane.add(dtrpnNotFinish);
 	}
 }

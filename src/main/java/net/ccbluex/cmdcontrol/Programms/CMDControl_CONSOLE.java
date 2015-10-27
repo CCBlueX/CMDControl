@@ -44,6 +44,9 @@ import javax.swing.DefaultComboBoxModel;
 import net.ccbluex.cmdcontrol.list.ConsoleTypes;
 import javax.swing.JTextArea;
 import javax.swing.JScrollBar;
+import javax.swing.JScrollPane;
+
+import java.awt.Button;
 
 @SuppressWarnings({ "rawtypes", "unchecked" , "unused"})
 public class CMDControl_CONSOLE extends JFrame {
@@ -65,6 +68,7 @@ public class CMDControl_CONSOLE extends JFrame {
 	private JTextPane Console;
 	private JButton btnStop;
 	private JButton btnStart;
+	private JScrollBar scrollBar;
 
 	/**
 	 * Create the frame.
@@ -72,6 +76,9 @@ public class CMDControl_CONSOLE extends JFrame {
 	 */
 	public CMDControl_CONSOLE(String[] lang) throws IOException {
 		try{
+			final Frame frame = this;
+			setResizable(false);
+			setVisible(true);
 			addWindowListener(new WindowAdapter() {
 				@Override
 				public void windowClosing(WindowEvent e) {
@@ -89,11 +96,6 @@ public class CMDControl_CONSOLE extends JFrame {
 					}
 				}
 			});
-			
-			final Frame frame = this;
-			setResizable(false);
-			setVisible(true);
-	
 			InputStream is = getClass().getResourceAsStream("/cmd.png");
 			try{
 				setIconImage(ImageIO.read(is));
@@ -286,15 +288,20 @@ public class CMDControl_CONSOLE extends JFrame {
 			Console = new JTextPane();
 			Console.setText("CONSOLE:");
 			Console.setEditable(false);
-			Console.setBounds(15, 156, 822, 224);
+			Console.setBounds(42, 156, 800, 224);
 			contentPane.add(Console);
 			
 			btnStop = new JButton("Stop");
 			btnStop.setBounds(759, 120, 78, 23);
 			btnStop.setVisible(false);
 			contentPane.add(btnStop);
+			
+			scrollBar = new JScrollBar();
+			scrollBar.setMaximum(15);
+			scrollBar.setBounds(15, 156, 17, 224);
+			contentPane.add(scrollBar);
 		}catch(Exception e){
-			e.printStackTrace();
+			
 		}
 	}
 	
