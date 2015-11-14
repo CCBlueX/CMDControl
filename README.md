@@ -1,8 +1,24 @@
-#CMDControl
+CMDControl
+=============
+A Java programm. It is licensed under the [MIT License]. 
 
-This is a open-source programm!
+* [Homepage]
+* [Download]
+* [Source]
 
-This project is released under the MIT license, which means you are free to copy the code as much as you want for free, as long as you keep to a MIT compatible license.  If you choose to copy this code, please release your code open-source to encourage code sharing.
+## Programming Environment
+* [Eclipse]
 
-DOWNLOAD: https://ccbluex.net/
-VERSION: 1.3
+## Inportant
+* The plugin is in [Java] 7 created.
+
+## Contributing
+Are you a talented programmer looking to contribute some code? We'd love the help!
+* Open a pull request with your changes.
+
+[Eclipse]: https://www.eclipse.org/
+[Homepage]: https://ccbluex.net/
+[Java]: https://www.java.com/de/
+[Source]: https://github.com/CCBlueX/CMDControl/
+[MIT License]: https://opensource.org/licenses/MIT
+[Download]: https://ccbluex.net/
