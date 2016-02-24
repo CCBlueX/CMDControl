@@ -55,20 +55,23 @@ public class CMDControl_CONSOLE extends JFrame {
 	 * 
 	 */
 	private static final long serialVersionUID = 1L;
-	private JPanel contentPane;
-	private JTextField Command;
-	private JTextField Repeat_pause;
-	private JTextField Repeats;
+	public static CMDControl_CONSOLE maintance;
+	public JPanel contentPane;
+	public JTextField Command;
+	public JTextField Repeat_pause;
+	public JTextField Repeats;
 	public JCheckBox checkbox_Repeat;
-	private JProgressBar pbrc;
+	public JProgressBar pbrc;
 	public JTextPane TXTRepeatpause;
 	public JTextPane TXTRepeats;
 	public JTextPane TXTCommand;
-	private JComboBox ConsoleTypeList;
+	public JComboBox ConsoleTypeList;
+	public JButton btnStop;
+	public JButton btnStart;
+	private Thread thr;
+	private Boolean isRunning = false;
 	private JTextPane Console;
-	private JButton btnStop;
-	private JButton btnStart;
-	private JScrollBar scrollBar;
+	
 
 	/**
 	 * Create the frame.
@@ -76,7 +79,7 @@ public class CMDControl_CONSOLE extends JFrame {
 	 */
 	public CMDControl_CONSOLE(String[] lang) throws IOException {
 		try{
-			final Frame frame = this;
+			maintance = this;
 			setResizable(false);
 			setVisible(true);
 			addWindowListener(new WindowAdapter() {
@@ -114,82 +117,113 @@ public class CMDControl_CONSOLE extends JFrame {
 			btnStart = new JButton("Start");
 			btnStart.setBounds(759, 120, 78, 23);
 			btnStart.addActionListener(new ActionListener() {
+				@SuppressWarnings("deprecation")
 				public void actionPerformed(ActionEvent e){
 					JButton bt = (JButton)e.getSource();
-					if(!checkbox_Repeat.isSelected()){
-						btnStop.setVisible(true);
-						btnStart.setVisible(false);
-						pbrc.setMaximum(1);
-						pbrc.setValue(0);
-						try{
-							Process pro = Runtime.getRuntime().exec(ConsoleTypeList.getSelectedItem() + " /c " + Command.getText());
-							//INPUT
-							InputStream in = pro.getInputStream();
-							InputStreamReader inr = new InputStreamReader(in);
-							BufferedReader inbuff = new BufferedReader(inr);
-							//ERROR INPUT
-							InputStream inerror = pro.getErrorStream();
-							InputStreamReader inerrorr = new InputStreamReader(inerror);
-							BufferedReader inerrorbuff = new BufferedReader(inerrorr);
+					if(isRunning == false){
+						thr = new Thread(new Runnable() {
 							
-							String line;
-							while((line = inbuff.readLine()) != null){
-								Console.setText(Console.getText() + "\n" + line);
+							@Override
+							public void run() {
+								try{
+									if(!checkbox_Repeat.isSelected()){
+										btnStop.setVisible(true);
+										btnStart.setVisible(false);
+										pbrc.setMaximum(1);
+										pbrc.setValue(0);
+										isRunning = true;
+										Console.setText(Console.getText() + "\n" + "Command: Start");
+										try{
+											Process pro = Runtime.getRuntime().exec(ConsoleTypeList.getSelectedItem() + " /c " + Command.getText());
+											//INPUT
+											InputStream in = pro.getInputStream();
+											InputStreamReader inr = new InputStreamReader(in);
+											BufferedReader inbuff = new BufferedReader(inr);
+											//ERROR INPUT
+											InputStream inerror = pro.getErrorStream();
+											InputStreamReader inerrorr = new InputStreamReader(inerror);
+											BufferedReader inerrorbuff = new BufferedReader(inerrorr);
+											
+											String line;
+											while((line = inbuff.readLine()) != null){
+												Console.setText(Console.getText() + "\n" + line);
+											}
+											
+											while((line = inerrorbuff.readLine()) != null){
+												Console.setText(Console.getText() + "\n" + line);
+											}	
+											pbrc.setValue(1);
+										}catch(IOException e1){
+											JOptionPane.showMessageDialog(CMDControl_CONSOLE.maintance, "ERROR: The command can not run!", "ERROR!", JOptionPane.ERROR_MESSAGE);
+											Console.setText(Console.getText() + "\n" + "Command: ERROR");
+										}
+										pbrc.setMaximum(100);
+										pbrc.setValue(0);
+										btnStop.setVisible(false);
+										btnStart.setVisible(true);
+										isRunning = false;
+										Console.setText(Console.getText() + "\n" + "Command: Finish");
+									}else{
+										try{
+											int wo = Integer.parseInt(Repeats.getText());
+											int wp = Integer.parseInt(Repeat_pause.getText());
+											btnStop.setVisible(true);
+											btnStart.setVisible(false);
+											pbrc.setMaximum(wo);
+											pbrc.setValue(0);
+											isRunning = true;
+											Console.setText(Console.getText() + "\n" + "Command: Start");
+											try{
+												for(int i = 0; i < wo; i++){
+													Process pro = Runtime.getRuntime().exec(ConsoleTypeList.getSelectedItem() + " /c " + Command.getText());
+													//INPUT
+													InputStream in = pro.getInputStream();
+													InputStreamReader inr = new InputStreamReader(in);
+													BufferedReader inbuff = new BufferedReader(inr);
+													//ERROR INPUT
+													InputStream inerror = pro.getErrorStream();
+													InputStreamReader inerrorr = new InputStreamReader(inerror);
+													BufferedReader inerrorbuff = new BufferedReader(inerrorr);
+													
+													String line;
+													while((line = inbuff.readLine()) != null){
+														Console.setText(Console.getText() + "\n" + line);
+													}
+														
+													while((line = inerrorbuff.readLine()) != null){
+														Console.setText(Console.getText() + "\n" + line);
+													}
+														
+													pbrc.setValue(i);
+													Thread.sleep(wp);
+												}
+											}catch(IOException | InterruptedException e1){
+												JOptionPane.showMessageDialog(CMDControl_CONSOLE.maintance, "ERROR: The command can not run!","ERROR!", JOptionPane.ERROR_MESSAGE);
+												Console.setText(Console.getText() + "\n" + "Command: ERROR");
+											}
+											pbrc.setMaximum(100);
+											pbrc.setValue(0);
+											btnStop.setVisible(false);
+											btnStart.setVisible(true);
+											isRunning = false;
+											Console.setText(Console.getText() + "\n" + "Command: Finish");
+										}catch(NumberFormatException ne){
+											JOptionPane.showMessageDialog(CMDControl_CONSOLE.maintance, "Set all Numbers if you use Repeat!", "ERROR!", JOptionPane.ERROR_MESSAGE);
+										}
+									}
+								}catch(Exception e){
+									e.printStackTrace();
+								}
 							}
-							
-							while((line = inerrorbuff.readLine()) != null){
-								Console.setText(Console.getText() + "\n" + line);
-							}	
-							pbrc.setValue(1);
-						}catch(IOException e1){
-							JOptionPane.showMessageDialog(frame, "ERROR: The command can not run!", "ERROR!", JOptionPane.ERROR_MESSAGE);
-						}
+						});
+						thr.start();
+					}else{
 						pbrc.setMaximum(100);
 						pbrc.setValue(0);
 						btnStop.setVisible(false);
 						btnStart.setVisible(true);
-					}else{
-						try{
-							int wo = Integer.parseInt(Repeats.getText());
-							int wp = Integer.parseInt(Repeat_pause.getText());
-							btnStop.setVisible(true);
-							btnStart.setVisible(false);
-							pbrc.setMaximum(wo);
-							pbrc.setValue(0);
-							try{
-								for(int i = 0; i < wo; i++){
-									Process pro = Runtime.getRuntime().exec(ConsoleTypeList.getSelectedItem() + " /c " + Command.getText());
-									//INPUT
-									InputStream in = pro.getInputStream();
-									InputStreamReader inr = new InputStreamReader(in);
-									BufferedReader inbuff = new BufferedReader(inr);
-									//ERROR INPUT
-									InputStream inerror = pro.getErrorStream();
-									InputStreamReader inerrorr = new InputStreamReader(inerror);
-									BufferedReader inerrorbuff = new BufferedReader(inerrorr);
-									
-									String line;
-									while((line = inbuff.readLine()) != null){
-										Console.setText(Console.getText() + "\n" + line);
-									}
-										
-									while((line = inerrorbuff.readLine()) != null){
-										Console.setText(Console.getText() + "\n" + line);
-									}
-										
-									pbrc.setValue(i);
-									Thread.sleep(wp);
-								}
-							}catch(IOException | InterruptedException e1){
-								JOptionPane.showMessageDialog(frame, "ERROR: The command can not run!","ERROR!", JOptionPane.ERROR_MESSAGE);
-							}
-							pbrc.setMaximum(100);
-							pbrc.setValue(0);
-							btnStop.setVisible(false);
-							btnStart.setVisible(true);
-						}catch(NumberFormatException ne){
-							JOptionPane.showMessageDialog(frame, "Set all Numbers if you use Repeat!", "ERROR!", JOptionPane.ERROR_MESSAGE);
-						}
+						Console.setText(Console.getText() + "\n" + "Command: Stop");
+						thr.stop();
 					}
 				}
 			});
@@ -285,23 +319,17 @@ public class CMDControl_CONSOLE extends JFrame {
 			ConsoleTypeList.setBounds(82, 11, 81, 20);
 			contentPane.add(ConsoleTypeList);
 			
-			Console = new JTextPane();
-			Console.setText("CONSOLE:");
-			Console.setEditable(false);
-			Console.setBounds(42, 156, 800, 224);
-			contentPane.add(Console);
-			
 			btnStop = new JButton("Stop");
 			btnStop.setBounds(759, 120, 78, 23);
 			btnStop.setVisible(false);
 			contentPane.add(btnStop);
 			
-			scrollBar = new JScrollBar();
-			scrollBar.setMaximum(15);
-			scrollBar.setBounds(15, 156, 17, 224);
-			contentPane.add(scrollBar);
+			Console = new JTextPane();
+			Console.setText("CONSOLE:\r\n");
+			Console.setBounds(15, 156, 822, 224);
+			contentPane.add(Console);
 		}catch(Exception e){
-			
+			e.printStackTrace();
 		}
 	}
 	

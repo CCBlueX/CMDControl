@@ -14,6 +14,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import javax.swing.JButton;
 import javax.swing.JTextPane;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 
 public class CMDControl_BATCHMAKER extends JFrame {
 
@@ -22,15 +24,18 @@ public class CMDControl_BATCHMAKER extends JFrame {
 	 */
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
+	private JTextPane BatchText;
+	private JButton btnSaveBatch;
 
 	/**
 	 * Create the frame.
 	 */
 	public CMDControl_BATCHMAKER() {
+		setAutoRequestFocus(false);
 		setResizable(false);
 		setTitle("CMDControl: BATCHMAKER");
 		setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
-		setBounds(100, 100, 703, 370);
+		setBounds(100, 100, 1000, 565);
 		addWindowListener(new WindowAdapter() {
 			@Override
 			public void windowClosing(WindowEvent e) {
@@ -62,12 +67,19 @@ public class CMDControl_BATCHMAKER extends JFrame {
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
 		
-		JButton btnSaveBatch = new JButton("Save Batch");
-		btnSaveBatch.setBounds(580, 226, 107, 94);
+		btnSaveBatch = new JButton("Save Batch");
+		btnSaveBatch.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent e){
+				
+			}
+		});
+		btnSaveBatch.setBounds(10, 495, 974, 30);
 		contentPane.add(btnSaveBatch);
 		
-		JTextPane textPane = new JTextPane();
-		textPane.setBounds(10, 226, 560, 94);
-		contentPane.add(textPane);
+		BatchText = new JTextPane();
+		BatchText.setText("@echo off\r\necho Hello!");
+		BatchText.setBounds(0, 0, 994, 484);
+		contentPane.add(BatchText);
 	}
 }
