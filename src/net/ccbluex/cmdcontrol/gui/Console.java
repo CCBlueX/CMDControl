@@ -152,6 +152,7 @@ public class Console extends JFrame {
 		contentPane.add(progressBar);
 		
 		output = new JTextPane();
+		output.setEditable(false);
 		output.setBounds(1, 1, 762, 2);
 		contentPane.add(output);
 		outputscrollPane = new JScrollPane(output);
