@@ -49,6 +49,8 @@ public class Console extends JFrame {
 	private JButton btnStart;
 	private JProgressBar progressBar;
 	private JScrollPane outputscrollPane;
+	private JLabel lblRepeatWait;
+	private JSpinner repeattime;
 
 	/**
 	 * Create the frame.
@@ -81,7 +83,7 @@ public class Console extends JFrame {
 		contentPane.add(lblType);
 		
 		chckbxRepeat = new JCheckBox("Repeat");
-		chckbxRepeat.setBounds(6, 92, 768, 23);
+		chckbxRepeat.setBounds(10, 92, 768, 23);
 		contentPane.add(chckbxRepeat);
 		
 		repeats = new JSpinner();
@@ -126,6 +128,13 @@ public class Console extends JFrame {
 							}catch(IOException e1) {
 								output.setText(output.getText() + "\n" + "The command can not run.\n" + e1.getMessage());
 							}
+							if(chckbxRepeat.isSelected()) {
+								try{
+									Thread.sleep(Integer.parseInt(String.valueOf(repeattime.getValue())));
+								}catch(NumberFormatException | InterruptedException e) {
+									e.printStackTrace();
+								}
+							}
 						}
 						progressBar.setValue(0);
 						output.setText(output.getText() + "\n" + "Command: Finish");
@@ -143,10 +152,19 @@ public class Console extends JFrame {
 		contentPane.add(progressBar);
 		
 		output = new JTextPane();
+		output.setBounds(1, 1, 762, 2);
 		contentPane.add(output);
 		outputscrollPane = new JScrollPane(output);
 		outputscrollPane.setBounds(10, 184, 764, 166);
 		contentPane.add(outputscrollPane);
+		
+		repeattime = new JSpinner();
+		repeattime.setBounds(233, 130, 215, 20);
+		contentPane.add(repeattime);
+		
+		lblRepeatWait = new JLabel("Repeat wait:");
+		lblRepeatWait.setBounds(233, 115, 85, 14);
+		contentPane.add(lblRepeatWait);
 		
 		/* Menu open if closing */
 		addWindowListener(new WindowAdapter() {
