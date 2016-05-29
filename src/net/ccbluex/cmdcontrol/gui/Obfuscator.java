@@ -49,7 +49,7 @@ public class Obfuscator extends JFrame {
 		contentPane.setLayout(null);
 		
 		input = new JTextField();
-		input.setBounds(10, 15, 414, 20);
+		input.setBounds(10, 15, 300, 20);
 		contentPane.add(input);
 		input.setColumns(10);
 		
@@ -97,6 +97,19 @@ public class Obfuscator extends JFrame {
 		});
 		btnObfuscate.setBounds(10, 40, 414, 23);
 		contentPane.add(btnObfuscate);
+		
+		JButton btnSelect = new JButton("Select");
+		btnSelect.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+			    JFileChooser jFileChooser = new JFileChooser();
+			    int backvalue = jFileChooser.showOpenDialog(null);
+			    if(backvalue == JFileChooser.APPROVE_OPTION) {
+					input.setText(jFileChooser.getSelectedFile().getPath());
+			    }
+			}
+		});
+		btnSelect.setBounds(320, 14, 104, 23);
+		contentPane.add(btnSelect);
 		
 		/* Menu open if closing */
 		addWindowListener(new WindowAdapter() {
