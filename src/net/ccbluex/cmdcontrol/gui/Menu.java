@@ -41,10 +41,11 @@ public class Menu extends JFrame {
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
+		/* Icon */
 		try{
 			setIconImage(ImageIO.read(CMDControl.icon));
-		}catch (IOException e2) {
-			e2.printStackTrace();
+		}catch(IOException e1) {
+			e1.printStackTrace();
 		}
 		
 		JLabel lblCmdcontrol = new JLabel("CMDControl");

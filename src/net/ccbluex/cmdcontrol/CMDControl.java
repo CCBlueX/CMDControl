@@ -14,7 +14,7 @@ import net.ccbluex.cmdcontrol.gui.Menu;
 public class CMDControl {
 	
 	public static InputStream icon;
-
+	
 	/**
 	 * @param args
 	 */
