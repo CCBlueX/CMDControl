@@ -77,9 +77,8 @@ public class Obfuscator extends JFrame {
 				    /* Obfuscation */
 				    input_string.replace("\n", "");
 				    String string_obfuscate = "";
-				    for(char c : input_string.toCharArray()) {
+				    for(char c : input_string.toCharArray())
 				    	string_obfuscate = string_obfuscate + "%" + randomString(5) + "%" + c;
-				    }
 				    /* Saving */
 				    JFileChooser jFileChooser = new JFileChooser();
 				    int backvalue = jFileChooser.showSaveDialog(null);
